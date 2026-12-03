@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Надтай явж сууръя</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tender, playful, a little shy
+   IDEA: a love note left under a night sky
+   PICTURE: an original round cat hugging a heart, mood changes with answers
+   COLOUR and TYPE: deep indigo night, soft pink, star gold; Comfortaa + Nunito
+   LAYOUT: one glowing card centred on a full-screen starfield */
+:root{color-scheme:dark;--bg:#0c0a24;--bg2:#1d1650;--ink:#fbf4ff;--soft:#c9bde8;--pink:#ff6fa8;--pink2:#ff9cc6;--gold:#ffe39a;--card:rgba(32,24,78,.62);--line:rgba(255,255,255,.14)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(120% 90% at 50% 0%,#2a1d6b 0%,var(--bg2) 35%,var(--bg) 75%);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.moon{position:fixed;top:6vh;right:7vw;width:70px;height:70px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff9e0,#ffe39a 60%,#e8c56a);box-shadow:0 0 60px 18px rgba(255,227,154,.25);z-index:0}
+.moon::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 70% 60%,rgba(0,0,0,.08) 0 8px,transparent 9px),radial-gradient(circle at 40% 72%,rgba(0,0,0,.07) 0 5px,transparent 6px)}
+main{position:relative;z-index:1;min-height:100vh;display:grid;place-items:center;padding:28px max(4vw,14px)}
+.card{width:min(520px,100%);background:var(--card);border:1px solid var(--line);border-radius:28px;padding:22px clamp(18px,5vw,36px) 30px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 30px 80px rgba(5,2,30,.55),inset 0 1px 0 rgba(255,255,255,.12);text-align:center}
+.step{display:none;animation:in .5s ease both}.step.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.cat{width:clamp(160px,46vw,210px);height:auto;display:block;margin:0 auto 4px;overflow:visible}
+[hidden]{display:none!important}
+.gif{display:block;width:auto;max-width:min(100%,400px);height:clamp(170px,46vw,220px);object-fit:contain;margin:0 auto 6px;border-radius:22px}
+.cat .mo{display:none}
+.cat[data-mood=n] .n,.cat[data-mood=h] .h,.cat[data-mood=s] .s,.cat[data-mood=p] .p,.cat[data-mood=c] .c,.cat[data-mood=b] .b,.cat[data-mood=a] .a{display:inline}
+.cat.pop{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{0%{transform:scale(.82) rotate(-4deg)}60%{transform:scale(1.06) rotate(2deg)}100%{transform:none}}
+.beat{transform-origin:100px 156px;animation:beat 1.4s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.12)}30%{transform:scale(1)}45%{transform:scale(1.08)}}
+.bob{animation:bob 3.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.hi{font-family:Comfortaa,Nunito,sans-serif;color:var(--gold);font-size:15px;margin:4px 0 6px;font-weight:700}
+h1,h2{font-family:Comfortaa,Nunito,sans-serif;font-weight:700;line-height:1.12;text-wrap:balance;margin:0 0 10px}
+h1{font-size:clamp(28px,6.5vw,40px)}
+h2{font-size:clamp(22px,5vw,28px)}
+.sub{color:var(--soft);margin:0 0 22px;min-height:1.55em}
+.row{display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap;min-height:76px}
+button{font:inherit;cursor:pointer;border:0;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.yes{min-height:52px;padding:0 30px;border-radius:999px;background:linear-gradient(180deg,var(--pink2),var(--pink));color:#3a0a24;font-weight:800;font-size:18px;box-shadow:0 10px 30px rgba(255,111,168,.45),inset 0 1px 0 rgba(255,255,255,.5);transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.yes:hover{filter:brightness(1.06)}
+#yes{--s:1;transform:scale(var(--s));animation:hb 1.2s ease-in-out infinite;will-change:transform}
+@keyframes hb{0%,100%{transform:scale(var(--s));box-shadow:0 10px 30px rgba(255,111,168,.45),inset 0 1px 0 rgba(255,255,255,.5)}
+14%{transform:scale(calc(var(--s)*1.14));box-shadow:0 0 0 10px rgba(255,111,168,.22),0 12px 40px rgba(255,111,168,.7),inset 0 1px 0 rgba(255,255,255,.5)}
+28%{transform:scale(var(--s))}
+42%{transform:scale(calc(var(--s)*1.09));box-shadow:0 0 0 6px rgba(255,111,168,.16),0 12px 36px rgba(255,111,168,.6),inset 0 1px 0 rgba(255,255,255,.5)}
+70%{transform:scale(var(--s))}}
+#s1 .row{min-height:96px}
+#s1 #choice{min-height:0;padding-top:6px}
+.no{min-height:48px;padding:0 24px;border-radius:999px;background:rgba(255,255,255,.1);color:var(--ink);font-weight:700;border:1px solid var(--line);white-space:nowrap;z-index:5;transition:left .28s cubic-bezier(.3,1.4,.5,1),top .28s cubic-bezier(.3,1.4,.5,1)}
+.no.run{position:fixed;margin:0}
+.no.gave{min-height:56px;padding:0 30px;font-size:18px;background:linear-gradient(180deg,var(--pink2),var(--pink));color:#3a0a24;border-color:transparent;font-weight:800;box-shadow:0 10px 30px rgba(255,111,168,.45);animation:hb 1.2s ease-in-out infinite;--s:1}
+.lbl{display:flex;justify-content:space-between;align-items:baseline;margin:18px 0 8px;font-weight:800;text-align:left}
+.lbl small{font-weight:600;color:var(--soft);font-size:14px}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.chip{background:rgba(255,255,255,.07);border:1px solid var(--line);color:var(--ink);border-radius:14px;min-height:44px;transition:background .15s,transform .15s}
+.chip:hover{background:rgba(255,255,255,.13)}
+.chip[aria-pressed=true]{background:linear-gradient(180deg,var(--pink2),var(--pink));color:#3a0a24;border-color:transparent;transform:translateY(-2px);box-shadow:0 8px 20px rgba(255,111,168,.35)}
+.day{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 0;line-height:1.1}
+.day b{font-size:18px}.day span{font-size:13px;opacity:.85}
+.times{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.time{font-weight:800;font-variant-numeric:tabular-nums}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.act{padding:0 16px;font-weight:700}
+.go{margin-top:24px;width:100%}
+.go:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.ticket{margin:6px auto 18px;padding:18px;border-radius:20px;background:linear-gradient(180deg,rgba(255,227,154,.16),rgba(255,111,168,.12));border:1px dashed rgba(255,227,154,.55);text-align:left}
+.ticket dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0}
+.ticket dt{color:var(--soft)}.ticket dd{margin:0;font-weight:800}
+.small{font-size:14px;color:var(--soft);margin:0 0 16px}
+.sent.ok{font-family:Comfortaa,Nunito,sans-serif;font-size:clamp(20px,5vw,26px);line-height:1.3;font-weight:700;color:var(--gold);margin:4px 0 20px;text-wrap:balance;animation:in .5s ease both}
+.sent.fail{font-size:17px;font-weight:700;color:var(--ink);margin:4px 0 30px}
+.ask{position:relative;margin:0 auto 8px;max-width:320px;padding:18px 20px 20px;border-radius:28px;background:#fff;color:#3a0a24;box-shadow:0 14px 34px rgba(5,2,30,.45);transform-origin:20% 0;animation:think .45s cubic-bezier(.3,1.6,.5,1) both}
+.ask p{margin:0 0 12px;font:700 22px/1.25 Comfortaa,Nunito,sans-serif}
+.ask i{position:absolute;border-radius:50%;background:#fff}
+.ask i:nth-of-type(1){width:18px;height:18px;left:26%;top:-14px}
+.ask i:nth-of-type(2){width:10px;height:10px;left:21%;top:-28px}
+.ghost{min-height:44px;padding:0 20px;border-radius:999px;background:rgba(255,255,255,.08);color:var(--ink);border:1px solid var(--line);font-weight:700}
+.think{position:fixed;z-index:6;width:170px;padding:8px;border-radius:26px;background:#fff;box-shadow:0 14px 34px rgba(5,2,30,.45);pointer-events:none;transform-origin:var(--dx,50%) 100%;animation:think .38s cubic-bezier(.3,1.6,.5,1) both}
+.think.below{transform-origin:var(--dx,50%) 0}
+.think img{display:block;width:100%;aspect-ratio:1.71;object-fit:cover;border-radius:18px;background:#f3eefc}
+.think b{display:none;color:#3a0a24;font:700 22px/1.2 Comfortaa,Nunito,sans-serif;padding:14px 0;text-align:center}
+.think.noimg img{display:none}.think.noimg b{display:block}
+.think i{position:absolute;border-radius:50%;background:#fff}
+.think i:nth-of-type(1){width:16px;height:16px;left:calc(var(--dx,85px) - 14px);bottom:-15px}
+.think i:nth-of-type(2){width:9px;height:9px;left:calc(var(--dx,85px) - 6px);bottom:-28px}
+.think.below i:nth-of-type(1){bottom:auto;top:-15px}.think.below i:nth-of-type(2){bottom:auto;top:-28px}
+.think.out{animation:thinkout .3s ease forwards}
+@keyframes think{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
+@keyframes thinkout{to{opacity:0;transform:scale(.6)}}
+.heart{position:fixed;top:-40px;z-index:4;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(260deg);opacity:.2}}
+@media(max-width:600px){.moon{width:48px;height:48px;top:4vh}.card{border-radius:22px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="moon" aria-hidden="true"></div>
+<main>
+  <div class="card">
+    <svg class="cat bob" id="cat" data-mood="n" viewBox="0 0 200 200" role="img" aria-label="Зүрх тэвэрсэн хөөрхөн муур">
+      <defs>
+        <radialGradient id="fur" cx="40%" cy="30%" r="80%"><stop offset="0" stop-color="#fffaf4"/><stop offset=".7" stop-color="#fde6d6"/><stop offset="1" stop-color="#f1c9b4"/></radialGradient>
+        <linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9cc6"/><stop offset="1" stop-color="#ff4d8d"/></linearGradient>
+      </defs>
+      <ellipse cx="100" cy="190" rx="56" ry="7" fill="rgba(0,0,0,.35)"/>
+      <path d="M146 168 C182 168 186 128 166 120 C156 116 152 128 162 132" fill="none" stroke="#f1c9b4" stroke-width="11" stroke-linecap="round"/>
+      <ellipse cx="100" cy="156" rx="52" ry="36" fill="url(#fur)"/>
+      <path d="M44 74 L46 24 L86 52 Z" fill="url(#fur)"/><path d="M156 74 L154 24 L114 52 Z" fill="url(#fur)"/>
+      <path d="M52 64 L54 36 L76 52 Z" fill="#ffb3cf"/><path d="M148 64 L146 36 L124 52 Z" fill="#ffb3cf"/>
+      <ellipse cx="100" cy="94" rx="64" ry="54" fill="url(#fur)"/>
+      <ellipse cx="86" cy="62" rx="26" ry="10" fill="#fff" opacity=".45"/>
+      <!-- Нүд: n энгийн, h баяртай, s гунигтай, p гуйсан, c уйлсан, b зүрх хагарсан, a уурласан -->
+      <g class="mo n s b a"><circle cx="76" cy="96" r="8" fill="#2b1d3a"/><circle cx="124" cy="96" r="8" fill="#2b1d3a"/><circle cx="79" cy="93" r="3" fill="#fff"/><circle cx="127" cy="93" r="3" fill="#fff"/></g>
+      <g class="mo h" fill="none" stroke="#2b1d3a" stroke-width="4.5" stroke-linecap="round"><path d="M67 99 Q76 87 85 99"/><path d="M115 99 Q124 87 133 99"/></g>
+      <g class="mo p"><circle cx="76" cy="97" r="13" fill="#2b1d3a"/><circle cx="124" cy="97" r="13" fill="#2b1d3a"/><circle cx="81" cy="91" r="5" fill="#fff"/><circle cx="129" cy="91" r="5" fill="#fff"/><circle cx="71" cy="103" r="2.5" fill="#fff"/><circle cx="119" cy="103" r="2.5" fill="#fff"/><path d="M64 110 Q76 114 88 110" stroke="#8fd3ff" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M112 110 Q124 114 136 110" stroke="#8fd3ff" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+      <g class="mo c" fill="none" stroke="#2b1d3a" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M67 90 L83 97 L67 104"/><path d="M133 90 L117 97 L133 104"/></g>
+      <g class="mo s b p" stroke="#2b1d3a" stroke-width="3.5" stroke-linecap="round"><path d="M62 84 L84 77"/><path d="M138 84 L116 77"/></g>
+      <g class="mo a" stroke="#2b1d3a" stroke-width="4" stroke-linecap="round"><path d="M62 80 L86 88"/><path d="M138 80 L114 88"/></g>
+      <path class="mo s b" d="M70 106 Q66 116 70 120 Q75 116 70 106 Z" fill="#8fd3ff"/>
+      <g class="mo c" fill="#8fd3ff" opacity=".9"><path d="M68 102 Q62 130 66 150 L76 150 Q74 128 80 104 Z"/><path d="M132 102 Q138 130 134 150 L124 150 Q126 128 120 104 Z"/></g>
+      <ellipse class="mo n h s p c b" cx="60" cy="112" rx="11" ry="6.5" fill="#ff8fb8" opacity=".55"/><ellipse class="mo n h s p c b" cx="140" cy="112" rx="11" ry="6.5" fill="#ff8fb8" opacity=".55"/>
+      <g class="mo a" fill="#ff5a6e" opacity=".75"><ellipse cx="58" cy="112" rx="14" ry="9"/><ellipse cx="142" cy="112" rx="14" ry="9"/></g>
+      <path d="M95 106 L105 106 L100 111 Z" fill="#ff7aa8"/>
+      <path class="mo n" d="M90 114 Q95 119 100 114 Q105 119 110 114" fill="none" stroke="#2b1d3a" stroke-width="3" stroke-linecap="round"/>
+      <path class="mo h" d="M89 113 Q100 128 111 113 Z" fill="#c2416b" stroke="#2b1d3a" stroke-width="2.5" stroke-linejoin="round"/>
+      <path class="mo s b" d="M91 120 Q100 112 109 120" fill="none" stroke="#2b1d3a" stroke-width="3" stroke-linecap="round"/>
+      <path class="mo p" d="M91 118 Q95.5 114 100 118 Q104.5 122 109 118" fill="none" stroke="#2b1d3a" stroke-width="3" stroke-linecap="round"/>
+      <ellipse class="mo c" cx="100" cy="121" rx="10" ry="8" fill="#c2416b" stroke="#2b1d3a" stroke-width="2.5"/>
+      <path class="mo a" d="M93 119 Q100 114 107 119" fill="none" stroke="#2b1d3a" stroke-width="3.5" stroke-linecap="round"/>
+      <g class="mo a" stroke="#ff3d5a" stroke-width="4" stroke-linecap="round" fill="none"><path d="M140 44 Q146 50 152 44"/><path d="M140 58 Q146 52 152 58"/><path d="M139 45 Q145 51 139 57"/><path d="M153 45 Q147 51 153 57"/></g>
+      <g class="mo c" opacity=".95"><ellipse cx="100" cy="14" rx="34" ry="12" fill="#9aa3c7"/><ellipse cx="84" cy="10" rx="16" ry="12" fill="#aeb6d6"/><ellipse cx="112" cy="8" rx="18" ry="13" fill="#aeb6d6"/><g stroke="#8fd3ff" stroke-width="3" stroke-linecap="round"><path d="M82 30 L79 38"/><path d="M98 30 L95 38"/><path d="M114 30 L111 38"/></g></g>
+      <g class="mo p" fill="#ffe39a"><path d="M30 60 L33 68 L41 71 L33 74 L30 82 L27 74 L19 71 L27 68 Z"/><path d="M170 40 L172 46 L178 48 L172 50 L170 56 L168 50 L162 48 L168 46 Z"/></g>
+      <g stroke="#e0b4a0" stroke-width="2" stroke-linecap="round"><path d="M36 104 L54 106"/><path d="M36 114 L54 112"/><path d="M164 104 L146 106"/><path d="M164 114 L146 112"/></g>
+      <g class="mo n h s p c a"><g class="beat"><path d="M100 178 C70 158 70 136 86 134 C94 133 99 139 100 144 C101 139 106 133 114 134 C130 136 130 158 100 178 Z" fill="url(#hg)"/><path d="M84 142 Q86 138 92 139" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/></g></g>
+      <g class="mo b"><path d="M98 178 C68 158 68 136 84 134 C92 133 97 139 98 144 L92 154 L102 162 L94 170 Z" fill="url(#hg)" transform="rotate(-8 98 178)"/><path d="M104 144 C105 139 110 133 118 134 C134 136 134 158 104 178 L100 170 L108 162 L98 154 Z" fill="url(#hg)" transform="rotate(9 104 178)"/></g>
+      <ellipse cx="76" cy="150" rx="10" ry="8" fill="#fffaf4"/><ellipse cx="124" cy="150" rx="10" ry="8" fill="#fffaf4"/>
+    </svg>
+    <img id="gif" class="gif" alt="" referrerpolicy="no-referrer" hidden>
+
+    <section class="step on" id="s1">
+      <p class="hi" id="hi"></p>
+      <h1 id="q"></h1>
+      <p class="sub" id="sub"></p>
+      <div class="row" id="ynrow">
+        <button class="yes" id="yes" type="button">Тийм 💖</button>
+        <button class="no" id="no" type="button">Үгүй</button>
+      </div>
+      <div class="row" id="choice" hidden>
+        <button class="yes" id="cute" type="button"></button>
+        <button class="ghost" id="nothx" type="button"></button>
+      </div>
+    </section>
+
+    <section class="step" id="s2">
+      <h2>Яахав, хэзээ уулзах вэ? 🌙</h2>
+      <p class="sub" style="margin-bottom:6px">Өдөр, цагаа сонгоорой</p>
+      <div class="lbl">Өдөр <small id="month"></small></div>
+      <div class="days" id="days"></div>
+      <div class="lbl">Цаг</div>
+      <div class="times" id="times"></div>
+      <div class="lbl">Юу хийх вэ? <small>заавал биш</small></div>
+      <div class="acts" id="acts"></div>
+      <button class="yes go" id="go" type="button" disabled>Болзоо товлох 💌</button>
+    </section>
+
+    <section class="step" id="s4">
+      <h2>За яахав… 😢</h2>
+      <p class="sub">Ойлголоо. Гэхдээ бодол чинь өөрчлөгдвөл хэлээрэй 💌</p>
+      <div class="row" style="min-height:0">
+        <button class="ghost" id="again3" type="button">Дахиад бодъё 🥺</button>
+      </div>
+    </section>
+
+    <section class="step" id="s3">
+      <h2>Яй! Болзоол гэнэ шүү товлогдлоо 🥰</h2>
+      <p class="sub">ичээд байна шүү 😘 🥺👉👈</p>
+      <div class="ticket"><dl id="tk"></dl></div>
+      <p class="small sent" id="sent">Энэ дэлгэцийг зураг авч (screenshot) надад явуулаарай, эсвэл хуулаад бичээрэй 💕</p>
+      <div class="ask" id="ask" hidden><i></i><i></i><p>Дахиад эхлэх үү? 🥺</p><button class="yes" id="again2" type="button">Тийм, дахиад 💪</button></div>
+      <div class="row" id="s3row" style="min-height:0">
+        <button class="yes" id="copy" type="button">Хуулах 📋</button>
+        <button class="ghost" id="again" type="button">Дахин эхлэх</button>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script>
+{
+  /* ===== ЭНД ӨӨРЧЛӨӨРЭЙ — загварын тохиргоо ===== */
+  const CONFIG = {
+    to: 'Аnukanna',                     // хэнд илгээх вэ
+    // Хариу шууд таны mail рүү ирнэ. Өөрийн mail хаягаа энд бичээрэй (хоосон бол илгээхгүй)
+    email: '',
+    // Web3Forms-ийн түлхүүр (web3forms.com дээр mail хаягаа бичиж авна). Бичвэл FormSubmit-ийн оронд үүнийг ашиглана
+    web3key: '333c7c2b-3597-43d1-971c-f31fc0807243',   // 👈 ЭНД
+    question: 'Надтай явж сүүръя 🥺',
+    // "Үгүй"-г хэдэн удаа дарах гэсний дараа "Үгүй" товч "Тийм" болж хувирах вэ
+    giveUpAfter: 5,
+    giveUpText: 'Ээ, зөвшөөрчихлөө дөө 🥺👉👈',
+    giveUpSub: 'Хэхэ, тэгвэл ингэе 😜',
+    // "Ээ, зөвшөөрчихлөө дөө" дарсны дараа гарах хоёр сонголт
+    choiceSub: 'За тэгвэл сүүлчийн асуулт 🤭',
+    cuteText: 'Ааннхаа, чи хөөрхөн шүү 🥰',
+    noThanksText: 'Баярлалаа, үгүй',
+    choiceGif: 'https://media1.tenor.com/m/I8zQVEOSo14AAAAd/ok.gif',   // 👈 ЭНД: хоёр сонголт гарах үеийн GIF (хоосон бол өмнөх GIF хэвээрээ)
+    rejectGif: '',   // 👈 ЭНД: "Баярлалаа, үгүй" дарахад гарах GIF (хоосон бол уйлж байгаа муур)
+    sub: 'Сайн бодоод хариулаарай 🥺',
+    noTexts: ['Үгүй','Итгэлтэй юу? 🥺','Дахиад бодоорой','Үгүй гэж байхгүй 😤','Барьж чадахгүй ш дээ 😜','Тийм дээр нь дар л даа 💕'],
+    // "Үгүй" дарах бүрт муурын зураг ээлжлэн солигдоно: s гунигтай, p гуйсан, c уйлсан, b зүрх хагарсан, a уурласан
+    sadMoods: [
+      {mood:'s', text:'Муур гунигтай болчихлоо… 😢'},
+      {mood:'p', text:'Гуйя гуйя, нэг л удаа 🥹'},
+      {mood:'c', text:'Одоо бүр уйлчихлаа шүү 😭'},
+      {mood:'b', text:'Зүрх минь хагарлаа 💔'},
+      {mood:'a', text:'Хэхэ, уурлачихлаа 😤 Тийм дээр дар!'}
+    ],
+    // GIF: эхний линк ачаалагдахгүй бол дараагийнх нь, бүгд бүтэхгүй бол зурсан муур харагдана
+    gifs: {
+      start: ['https://media1.tenor.com/m/UY_0nvL3aRYAAAAd/oh-hiiii-oh-hi.gif'],   // 👈 ЭНД: хамгийн эхэнд гарах GIF (хоосон бол зурсан муур)
+      no: [                                                // 👈 ЭНД: "Үгүй" 1, 2, 3, 4 дэх удаа
+        ['https://media.tenor.com/eX1d6fukpNQAAAAj/begging-cat-cat.gif', 'gif/no1.gif'],
+        ['https://media.tenor.com/awM4-xzHUbUAAAAj/black-cat.gif', 'gif/no2.gif'],
+        ['https://media1.tenor.com/m/j4tOYhRl6bEAAAAd/cat-washing.gif', 'gif/no3.gif'],
+        ['https://media1.tenor.com/m/YkuEPc1DB3kAAAAd/milk-mocha.gif']   // "Барьж чадахгүй ш дээ 😜"
+      ],
+      plead: ['https://media.tenor.com/bFQD5iubZYUAAAAj/bubu-dudu-sseeyall.gif', 'gif/plead.gif'],  // 👈 ЭНД: "Ээ, зөвшөөрчихлөө дөө" гарах үеийн GIF
+      yes: ['https://media1.tenor.com/m/FovpoPA3CEEAAAAd/happy-guy-dancing.gif', 'gif/yes.gif']  // 👈 ЭНД: "Тийм" дарсны дараа
+    },
+    // Өдөр, цаг, юу хийх дээр дарахад бодлын бөмбөлөг дотор гарах GIF
+    thinkGif: 'https://media1.tenor.com/m/FJuyIufUUugAAAAd/ooh-cat.gif',   // 👈 ЭНД
+    // "Болзоо товлох" дарсны дараах дэлгэцийн GIF
+    doneGif: 'https://media1.tenor.com/m/9mWDcvjgTWAAAAAd/happy-new-year-novy-god.gif',   // 👈 ЭНД
+    // Mail амжилттай илгээгдвэл / илгээгдэхгүй бол гарах GIF
+    sentGif: 'https://media.tenor.com/xmRxf3jwgu8AAAAj/cat-cat-dance.gif',   // 👈 ЭНД: амжилттай  // 👈 ЭНД: амжилттай
+    failGif: 'https://media1.tenor.com/m/bTU3apHzCIQAAAAd/lilo-and-stitch-stitch.gif',   // 👈 ЭНД: илгээгдээгүй
+    times: ['12:00','14:00','16:00','18:00','19:30','21:00'],
+    acts: ['☕ Кофе','🎬 Кино','🍝 Оройн хоол','🌙 Алхах','⛸ Тэшүүр','🎳 Боулинг'],
+    days: 14
+  };
+  /* ============================================= */
+
+  const $ = id => document.getElementById(id);
+  const WD = ['Ням','Даваа','Мягмар','Лхагва','Пүрэв','Баасан','Бямба'];
+  const WS = ['Ня','Да','Мя','Лх','Пү','Ба','Бя'];
+  const cat = $('cat'), yes = $('yes'), no = $('no');
+  const state = {day:null, time:null, act:null, tries:0, noCount:0, gave:false, gaveAt:0};
+
+  $('hi').textContent = 'Сайн уу, ' + CONFIG.to + ' ✨';
+  $('q').textContent = CONFIG.question;
+  $('sub').textContent = CONFIG.sub;
+
+  const startPic = () => pic(CONFIG.gifs.start);
+  const show = id => { for (const s of document.querySelectorAll('.step')) s.classList.toggle('on', s.id === id); };
+  let moodT;
+  const mood = (m, ms) => { cat.dataset.mood = m; clearTimeout(moodT); if (ms) moodT = setTimeout(() => { cat.dataset.mood = 'n'; }, ms); };
+
+  /* ---- GIF эсвэл зурсан муур ---- */
+  const gif = $('gif');
+  const pic = src => {
+    const list = (Array.isArray(src) ? src : [src]).filter(Boolean);
+    gif.onload = gif.onerror = null;
+    if (!list.length) { gif.removeAttribute('src'); gif.hidden = true; cat.style.display = ''; return; }
+    let k = 0;
+    gif.onload = () => { gif.hidden = false; cat.style.display = 'none'; };
+    gif.onerror = () => {
+      k++;
+      if (k < list.length) gif.src = list[k];
+      else { gif.hidden = true; cat.style.display = ''; }
+    };
+    gif.src = list[0];
+  };
+  startPic();
+
+  /* ---- Зугтдаг "Үгүй" товч ---- */
+  const dodge = e => {
+    if (e) e.preventDefault();
+    if (state.gave) return;
+    if (state.tries + 1 >= CONFIG.giveUpAfter) { giveUp(); return; }
+    const r = no.getBoundingClientRect();
+    if (!no.classList.contains('run')) { no.style.left = r.left + 'px'; no.style.top = r.top + 'px'; no.classList.add('run'); document.body.append(no); }
+    state.tries++;
+    no.textContent = CONFIG.noTexts[Math.min(state.tries, CONFIG.noTexts.length - 1)];
+    const sm = CONFIG.sadMoods[(state.tries - 1) % CONFIG.sadMoods.length];
+    $('sub').textContent = sm.text;
+    yes.style.setProperty('--s', Math.min(1 + state.tries * 0.14, 1.8));
+    mood(sm.mood);
+    const lastNo = state.tries >= CONFIG.noTexts.length - 1;
+    pic(lastNo ? CONFIG.gifs.plead : CONFIG.gifs.no[state.tries - 1]);
+    cat.classList.remove('pop'); void cat.getBoundingClientRect(); cat.classList.add('pop');
+    requestAnimationFrame(() => {
+      const w = no.offsetWidth, h = no.offsetHeight, W = innerWidth, H = innerHeight, m = 12;
+      const y = yes.getBoundingClientRect();
+      let x, t, i = 0;
+      do {
+        x = m + Math.random() * Math.max(1, W - w - 2 * m);
+        t = m + Math.random() * Math.max(1, H - h - 2 * m);
+        i++;
+      } while (i < 20 && (Math.abs(x - r.left) < 90 && Math.abs(t - r.top) < 60 ||
+               x < y.right + 16 && x + w > y.left - 16 && t < y.bottom + 16 && t + h > y.top - 16));
+      no.style.left = x + 'px'; no.style.top = t + 'px';
+    });
+  };
+  /* ---- Хэдэн удаа оролдсоны дараа "Үгүй" товч "Тийм" болно ---- */
+  const giveUp = () => {
+    state.tries++; state.gave = true; state.gaveAt = Date.now();
+    no.classList.remove('run'); no.style.left = no.style.top = '';
+    $('s1').querySelector('.row').append(no);
+    no.classList.add('gave');
+    yes.hidden = true;
+    no.textContent = CONFIG.giveUpText;
+    $('sub').textContent = CONFIG.giveUpSub;
+    mood('h'); pic(CONFIG.gifs.plead); hearts(16);
+    cat.classList.remove('pop'); void cat.getBoundingClientRect(); cat.classList.add('pop');
+  };
+  $('cute').textContent = CONFIG.cuteText;
+  $('nothx').textContent = CONFIG.noThanksText;
+  const choose = () => {
+    $('ynrow').hidden = true; $('choice').hidden = false;
+    $('sub').textContent = CONFIG.choiceSub;
+    mood('p');
+    if (CONFIG.choiceGif) pic(CONFIG.choiceGif);
+  };
+  $('cute').addEventListener('click', () => { $('choice').hidden = true; yes.click(); });
+  $('nothx').addEventListener('click', () => {
+    state.noCount = state.tries;
+    $('choice').hidden = true; $('ynrow').hidden = false;
+    mood('c'); pic(CONFIG.rejectGif);
+    show('s4');
+    post({
+      _subject: '💔 ' + CONFIG.to + ' "' + CONFIG.noThanksText + '" гэлээ',
+      _template: 'table',
+      'Хэн': CONFIG.to,
+      'Хариу': CONFIG.noThanksText + ' 💔',
+      '"Үгүй" дарах гэсэн удаа': String(state.noCount)
+    }).catch(() => {});
+  });
+  cat.addEventListener('animationend', e => { if (e.animationName === 'pop') cat.classList.remove('pop'); });
+  no.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') dodge(); });
+  no.addEventListener('pointerdown', e => { if (!state.gave) dodge(e); });
+  no.addEventListener('click', e => {
+    if (!state.gave) return dodge(e);
+    if (Date.now() - state.gaveAt > 450) choose();
+  });
+  addEventListener('resize', () => {
+    if (!no.classList.contains('run')) return;
+    no.style.left = Math.min(parseFloat(no.style.left), innerWidth - no.offsetWidth - 12) + 'px';
+    no.style.top = Math.min(parseFloat(no.style.top), innerHeight - no.offsetHeight - 12) + 'px';
+  });
+
+  yes.addEventListener('click', () => {
+    state.noCount = state.tries;
+    no.classList.remove('run'); no.style.display = 'none';
+    mood('h'); pic(CONFIG.gifs.yes); hearts(24); show('s2');
+  });
+
+  /* ---- Өдөр, цаг сонголт ---- */
+  const today = new Date(); today.setHours(0,0,0,0);
+  const dates = Array.from({length: CONFIG.days}, (_, i) => { const d = new Date(today); d.setDate(d.getDate() + i); return d; });
+  const m1 = dates[0].getMonth() + 1, m2 = dates[dates.length - 1].getMonth() + 1;
+  $('month').textContent = m1 === m2 ? m1 + '-р сар' : m1 + '–' + m2 + '-р сар';
+  const pad = d => d.getDay(); /* first row starts on today's weekday column */
+  $('days').innerHTML = Array.from({length: pad(dates[0])}, () => '<span></span>').join('') +
+    dates.map((d, i) => '<button type="button" class="chip day" aria-pressed="false" data-i="' + i + '" aria-label="' +
+      WD[d.getDay()] + ', ' + (d.getMonth()+1) + '-р сарын ' + d.getDate() + '"><span>' + (i === 0 ? 'Өнөө' : WS[d.getDay()]) +
+      '</span><b>' + d.getDate() + '</b></button>').join('');
+  $('times').innerHTML = CONFIG.times.map(t => '<button type="button" class="chip time" aria-pressed="false" data-v="' + t + '">' + t + '</button>').join('');
+  $('acts').innerHTML = CONFIG.acts.map(a => '<button type="button" class="chip act" aria-pressed="false" data-v="' + a + '">' + a + '</button>').join('');
+
+  const pick = (box, key, val, toggle) => {
+    for (const b of $(box).querySelectorAll('.chip')) b.setAttribute('aria-pressed', 'false');
+    if (toggle && state[key] === val) { state[key] = null; }
+    else { state[key] = val; }
+    if (state[key] !== null) $(box).querySelector('[data-' + (key === 'day' ? 'i' : 'v') + '="' + val + '"]').setAttribute('aria-pressed', 'true');
+    $('go').disabled = state.day === null || state.time === null;
+  };
+  $('days').addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) { pick('days', 'day', b.dataset.i); think(b); } });
+  $('times').addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) { pick('times', 'time', b.dataset.v); think(b); } });
+  $('acts').addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) { pick('acts', 'act', b.dataset.v, true); think(b); } });
+
+  /* ---- Бодлын бөмбөлөг ---- */
+  let thinkEl = null, thinkT;
+  const think = btn => {
+    if (!CONFIG.thinkGif) return;
+    if (!thinkEl) {
+      thinkEl = document.createElement('div');
+      thinkEl.className = 'think';
+      thinkEl.innerHTML = '<img alt="" referrerpolicy="no-referrer"><b>Ооо! 😮</b><i></i><i></i>';
+      const im = thinkEl.querySelector('img');
+      im.onerror = () => thinkEl.classList.add('noimg');
+      im.src = CONFIG.thinkGif;
+      document.body.append(thinkEl);
+    }
+    clearTimeout(thinkT);
+    thinkEl.classList.remove('out', 'below');
+    thinkEl.style.animation = 'none'; void thinkEl.offsetWidth; thinkEl.style.animation = '';
+    const r = btn.getBoundingClientRect(), w = thinkEl.offsetWidth, h = thinkEl.offsetHeight;
+    const x = Math.max(8, Math.min(r.left + r.width / 2 - w / 2, innerWidth - w - 8));
+    let y = r.top - h - 32;
+    if (y < 8) { y = r.bottom + 32; thinkEl.classList.add('below'); }
+    thinkEl.style.left = x + 'px'; thinkEl.style.top = y + 'px';
+    thinkEl.style.setProperty('--dx', Math.max(20, Math.min(r.left + r.width / 2 - x, w - 20)) + 'px');
+    thinkT = setTimeout(() => thinkEl.classList.add('out'), 1900);
+  };
+  const unthink = () => { clearTimeout(thinkT); if (thinkEl) thinkEl.classList.add('out'); };
+  addEventListener('scroll', unthink, {passive: true});
+
+  const summary = () => {
+    const d = dates[state.day];
+    return { date: WD[d.getDay()] + ', ' + (d.getMonth()+1) + '-р сарын ' + d.getDate(), time: state.time, act: state.act };
+  };
+  $('go').addEventListener('click', () => {
+    const s = summary();
+    const rows = [['Хэн', CONFIG.to + ' ба би 🤭'], ['Өдөр', s.date], ['Цаг', s.time]];
+    if (s.act) rows.push(['Юу хийх', s.act]);
+    $('tk').innerHTML = '';
+    for (const [k, v] of rows) { const dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = k; dd.textContent = v; $('tk').append(dt, dd); }
+    unthink(); pic(CONFIG.doneGif); mood('h'); hearts(40); show('s3');
+    sendMail(s);
+  });
+
+  /* ---- Сонголтыг mail-ээр илгээх (FormSubmit) ---- */
+  async function post(fields) {
+    if (CONFIG.web3key) {
+      const body = { access_key: CONFIG.web3key, subject: fields._subject, from_name: 'Болзооны урилга 💌' };
+      for (const [k, v] of Object.entries(fields)) if (!k.startsWith('_')) body[k] = v;
+      const r = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
+        body: JSON.stringify(body)
+      });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok || !d.success) throw new Error(d.message || r.status);
+      return;
+    }
+    if (!CONFIG.email) throw new Error('no email');
+    const res = await fetch('https://formsubmit.co/ajax/' + encodeURIComponent(CONFIG.email), {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
+      body: JSON.stringify(fields)
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || data.success === false || data.success === 'false') throw new Error(data.message || res.status);
+  }
+  async function sendMail(s) {
+    const el = $('sent');
+    if (!CONFIG.email && !CONFIG.web3key) return;
+    el.textContent = 'Хариуг чинь илгээж байна… 💌';
+    try {
+      await post({
+          _subject: '💌 ' + CONFIG.to + ' болзоонд явна гэлээ!',
+          _template: 'table',
+          'Хэн': CONFIG.to,
+          'Өдөр': s.date,
+          'Цаг': s.time,
+          'Юу хийх': s.act || 'Сонгоогүй',
+          '"Үгүй" дарах гэсэн удаа': String(state.noCount)
+      });
+      el.textContent = 'Хариуг чинь надад илгээчихлээ 💌 шдээ!';
+      el.className = 'sent ok';
+      pic(CONFIG.sentGif); hearts(30);
+    } catch (err) {
+      el.textContent = 'Илгээж чадсангүй 😢 Энэ дэлгэцийг screenshot аваад надад явуулаарай.';
+      el.className = 'sent fail';
+      mood('c'); pic(CONFIG.failGif);
+      $('s3row').hidden = true; $('ask').hidden = false;
+    }
+  }
+
+  $('copy').addEventListener('click', async () => {
+    const s = summary();
+    const txt = 'Тийм ээ, болзоонд явна 💖 ' + s.date + ', ' + s.time + (s.act ? ' — ' + s.act : '');
+    try { await navigator.clipboard.writeText(txt); $('copy').textContent = 'Хуулагдлаа ✓'; }
+    catch (err) { $('copy').textContent = 'Хуулж чадсангүй'; }
+    setTimeout(() => { $('copy').textContent = 'Хуулах 📋'; }, 1800);
+  });
+  const SENT0 = $('sent').textContent;
+  const restart = () => {
+    $('sent').textContent = SENT0; $('sent').className = 'small sent';
+    $('ask').hidden = true; $('s3row').hidden = false;
+    Object.assign(state, {day:null, time:null, act:null, tries:0, gave:false});
+    no.classList.remove('gave'); yes.hidden = false; no.hidden = false; $('choice').hidden = true; $('ynrow').hidden = false;
+    for (const b of document.querySelectorAll('.chip')) b.setAttribute('aria-pressed', 'false');
+    $('go').disabled = true;
+    no.style.display = ''; no.classList.remove('run'); no.style.left = no.style.top = ''; $('s1').querySelector('.row').append(no); no.textContent = CONFIG.noTexts[0];
+    yes.style.setProperty('--s', 1); $('sub').textContent = CONFIG.sub; startPic(); mood('n'); show('s1');
+  };
+  $('again').addEventListener('click', restart);
+  $('again2').addEventListener('click', restart);
+  $('again3').addEventListener('click', restart);
+
+  /* ---- Зүрхэн бороо ---- */
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function hearts(n) {
+    if (reduce) return;
+    const set = ['🎉','🎊','🥳','🎈','✨','🍾','🥂','🎆','🪅','💖'];
+    for (let i = 0; i < n; i++) {
+      const h = document.createElement('span');
+      h.className = 'heart';
+      h.textContent = set[i % set.length];
+      h.style.left = Math.random() * 100 + 'vw';
+      h.style.fontSize = 16 + Math.random() * 22 + 'px';
+      h.style.animationDuration = 2.6 + Math.random() * 2.4 + 's';
+      h.style.animationDelay = Math.random() * 0.8 + 's';
+      document.body.append(h);
+      setTimeout(() => h.remove(), 6500);
+    }
+  }
+
+  /* ---- Анивчдаг одод + харвадаг од ---- */
+  const cv = $('sky'), cx = cv.getContext('2d');
+  let stars = [], shoot = null, W = 0, H = 0;
+  const size = () => {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight;
+    cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    stars = Array.from({length: Math.round(W * H / 2600)}, () => ({
+      x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.4 + 0.3,
+      p: Math.random() * 6.28, s: 0.6 + Math.random() * 2.2, g: Math.random() < 0.12
+    }));
+  };
+  const frame = t => {
+    cx.clearRect(0, 0, W, H);
+    for (const s of stars) {
+      const a = reduce ? 0.7 : 0.35 + 0.65 * Math.abs(Math.sin(s.p + t / 1000 * s.s));
+      cx.globalAlpha = a;
+      cx.fillStyle = s.g ? '#ffe39a' : '#ffffff';
+      if (s.g) {
+        const r = s.r * 3;
+        cx.beginPath(); cx.moveTo(s.x, s.y - r); cx.lineTo(s.x + r * .25, s.y - r * .25); cx.lineTo(s.x + r, s.y);
+        cx.lineTo(s.x + r * .25, s.y + r * .25); cx.lineTo(s.x, s.y + r); cx.lineTo(s.x - r * .25, s.y + r * .25);
+        cx.lineTo(s.x - r, s.y); cx.lineTo(s.x - r * .25, s.y - r * .25); cx.closePath(); cx.fill();
+      } else { cx.beginPath(); cx.arc(s.x, s.y, s.r, 0, 6.28); cx.fill(); }
+    }
+    if (!reduce) {
+      if (!shoot && Math.random() < 0.006) shoot = { x: Math.random() * W * .7 + W * .2, y: Math.random() * H * .35, l: 0 };
+      if (shoot) {
+        shoot.l += 1;
+        const x = shoot.x - shoot.l * 9, y = shoot.y + shoot.l * 4.5;
+        const g = cx.createLinearGradient(x, y, x + 120, y - 60);
+        g.addColorStop(0, 'rgba(255,255,255,.95)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+        cx.globalAlpha = Math.max(0, 1 - shoot.l / 60);
+        cx.strokeStyle = g; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + 120, y - 60); cx.stroke();
+        if (shoot.l > 60) shoot = null;
+      }
+      requestAnimationFrame(frame);
+    }
+    cx.globalAlpha = 1;
+  };
+  size();
+  addEventListener('resize', () => { size(); if (reduce) frame(0); });
+  requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
